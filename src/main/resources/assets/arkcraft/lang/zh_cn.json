@@ -1,0 +1,19 @@
+{
+  "effect.arkcraft.shivering": "战栗",
+  "entity.arkcraft.sp_charge_projectile": "SP瓶",
+  "item.arkcraft.blkkgt": "锏",
+  "item.arkcraft.category.collectible": "收藏品",
+  "item.arkcraft.category.consumable": "消耗品",
+  "item.arkcraft.category.facility": "设施",
+  "item.arkcraft.category.material": "原材料",
+  "item.arkcraft.category.weapon": "武器",
+  "item.arkcraft.category.other": "其他",
+  "item.arkcraft.kroos": "克洛丝",
+  "item.arkcraft.prts": "PRTS",
+  "item.arkcraft.headhunting_permit": "寻访凭证",
+  "item.arkcraft.slchan": "崖心",
+  "item.arkcraft.sp_charge_item": "SP瓶",
+  "item.arkcraft.weedy": "温蒂",
+  "skill.arkcraft.skilltrigger.auto": "自动触发",
+  "skill.arkcraft.skilltrigger.manual": "手动触发"
+}

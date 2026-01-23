@@ -1,0 +1,38 @@
+package com.arkcraft.item;
+
+import com.arkcraft.Arkcraft;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModItems {
+
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, Arkcraft.MODID);
+
+    // 注册武器
+    public static final RegistryObject<BlkkgtItem> blkkgt =
+            ITEMS.register("blkkgt", () -> new BlkkgtItem(new Item.Properties()));
+    public static final RegistryObject<slchanItem> slchan =
+            ITEMS.register("slchan", () -> new slchanItem(new Item.Properties()));
+    public static final RegistryObject<weedyItem> weedy =
+            ITEMS.register("weedy", () -> new weedyItem(new Item.Properties()));
+    public static final RegistryObject<KroosItem> kroos =
+            ITEMS.register("kroos", () -> new KroosItem(new Item.Properties()));
+
+    // 注册道具
+    public static final RegistryObject<Item> PRTS =
+            ITEMS.register("prts", () -> new PRTSItem(new Item.Properties()));
+    public static final RegistryObject<Item> HeadHuntingPermit =
+            ITEMS.register("headhunting_permit", () -> new HeadHuntingPermitItem(new Item.Properties()));
+    public static final RegistryObject<Item> SP_CHARGE_ITEM =
+            ITEMS.register("sp_charge_item",
+                    () -> new SPChargeItem(new Item.Properties().stacksTo(16)));
+
+    public static void register(IEventBus eventBus) {
+        ITEMS.register(eventBus);
+    }
+}
