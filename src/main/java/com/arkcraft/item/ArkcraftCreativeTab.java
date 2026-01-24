@@ -27,7 +27,9 @@ public class ArkcraftCreativeTab {
                         output.accept(ModItems.weedy.get());
                         output.accept(ModItems.kroos.get());
                         output.accept(ModItems.PRTS.get());
+                        output.accept(ModItems.originite_prime.get());
                         output.accept(ModItems.HeadHuntingPermit.get());
+                        output.accept(ModItems.TenRollHeadHuntingPermit.get());
                         output.accept(ModItems.SP_CHARGE_ITEM.get());
                     })
                     .build()

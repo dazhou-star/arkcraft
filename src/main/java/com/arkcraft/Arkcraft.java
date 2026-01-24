@@ -1,10 +1,13 @@
 package com.arkcraft;
 
+import com.arkcraft.block.ModBlocks;
 import com.arkcraft.client.FloatingTextManager;
 import com.arkcraft.entity.ModEntities;
 import com.arkcraft.item.ArkcraftCreativeTab;
 import com.arkcraft.item.ModItems;
 import com.arkcraft.network.ModNetwork;
+import com.arkcraft.registry.ModBlockEntities;
+import com.arkcraft.registry.ModMenus;
 import com.arkcraft.status.ModEffects;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.api.distmarker.Dist;
@@ -27,6 +30,12 @@ public class Arkcraft {
 
         // 注册物品
         ModItems.register(modEventBus);
+        // 注册方块
+        ModBlocks.BLOCKS.register(FMLJavaModLoadingContext.get().getModEventBus());
+        // 注册方块实体
+        ModBlockEntities.register(modEventBus);
+        // 注册菜单
+        ModMenus.register(modEventBus);
         // 注册状态
         ModEffects.EFFECTS.register(modEventBus);
         // 注册实体

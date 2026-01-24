@@ -26,8 +26,12 @@ public class ModItems {
     // 注册道具
     public static final RegistryObject<Item> PRTS =
             ITEMS.register("prts", () -> new PRTSItem(new Item.Properties()));
+    public static final RegistryObject<Item> originite_prime =
+            ITEMS.register("originite_prime", () -> new OriginitePrimeItem(new Item.Properties()));
     public static final RegistryObject<Item> HeadHuntingPermit =
             ITEMS.register("headhunting_permit", () -> new HeadHuntingPermitItem(new Item.Properties()));
+    public static final RegistryObject<Item> TenRollHeadHuntingPermit =
+            ITEMS.register("tenroll_headhunting_permit", () -> new TenRollHeadHuntingPermitItem(new Item.Properties()));
     public static final RegistryObject<Item> SP_CHARGE_ITEM =
             ITEMS.register("sp_charge_item",
                     () -> new SPChargeItem(new Item.Properties().stacksTo(16)));

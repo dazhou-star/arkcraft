@@ -1,5 +1,6 @@
 {
   "effect.arkcraft.shivering": "战栗",
+  "entity.arkcraft.operator": "干员",
   "entity.arkcraft.sp_charge_projectile": "SP瓶",
   "item.arkcraft.blkkgt": "锏",
   "item.arkcraft.category.collectible": "收藏品",
@@ -10,7 +11,9 @@
   "item.arkcraft.category.other": "其他",
   "item.arkcraft.kroos": "克洛丝",
   "item.arkcraft.prts": "PRTS",
+  "item.arkcraft.originite_prime": "至纯源石",
   "item.arkcraft.headhunting_permit": "寻访凭证",
+  "item.arkcraft.tenroll_headhunting_permit": "十连寻访凭证",
   "item.arkcraft.slchan": "崖心",
   "item.arkcraft.sp_charge_item": "SP瓶",
   "item.arkcraft.weedy": "温蒂",

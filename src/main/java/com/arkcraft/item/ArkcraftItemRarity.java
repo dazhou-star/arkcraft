@@ -9,7 +9,7 @@ public enum ArkcraftItemRarity {
     BLUE(2, 0x06b6fb),      // 2 蓝
     PURPLE(3, 0xd7c6d7),    // 3 紫
     GOLD(4, 0xfecd08),      // 4 金
-    RAINBOW(5, 0xFF55FF);   // 5 彩，可以用渐变或亮紫粉色代替
+    RAINBOW(5, 0xe9730e);   // 5 彩
 
     private final int level;
     private final int color;

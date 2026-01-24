@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "up": "arkcraft:block/loot_box_top",
+    "down": "arkcraft:block/loot_box_bottom",
+    "north": "arkcraft:block/loot_box_front",
+    "south": "arkcraft:block/loot_box_front",
+    "west": "arkcraft:block/loot_box_side",
+    "east": "arkcraft:block/loot_box_side"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 3],
+      "to":   [15, 6, 13],
+      "faces": {
+        "up":    { "texture": "#up" },
+        "down":  { "texture": "#down" },
+        "north": { "texture": "#north" },
+        "south": { "texture": "#south" },
+        "west":  { "texture": "#west" },
+        "east":  { "texture": "#east" }
+      }
+    }
+  ]
+}
