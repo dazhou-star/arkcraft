@@ -22,4 +22,12 @@ public class ModEntities {
                             .updateInterval(10)
                             .build("sp_charge_projectile")
             );
+    public static final RegistryObject<EntityType<OperatorEntity>> OPERATOR =
+            ENTITIES.register("operator", () ->
+                    EntityType.Builder
+                            .of(OperatorEntity::new, MobCategory.MISC)
+                            .sized(0.6F, 1.8F)
+                            .clientTrackingRange(8)
+                            .build("operator")
+            );
 }
