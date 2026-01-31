@@ -6,7 +6,8 @@
     "north": "arkcraft:block/loot_box_front",
     "south": "arkcraft:block/loot_box_front",
     "west": "arkcraft:block/loot_box_side",
-    "east": "arkcraft:block/loot_box_side"
+    "east": "arkcraft:block/loot_box_side",
+    "particle": "arkcraft:block/loot_box_top"
   },
   "elements": [
     {

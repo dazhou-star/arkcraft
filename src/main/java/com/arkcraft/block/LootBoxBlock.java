@@ -1,8 +1,10 @@
 package com.arkcraft.block;
 
+import com.arkcraft.Arkcraft;
 import com.arkcraft.blockentity.LootBoxBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -58,5 +60,15 @@ public class LootBoxBlock extends Block implements EntityBlock {
     @Override
     public LootBoxBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new LootBoxBlockEntity(pos, state);
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random){
+        super.animateTick(state, level, pos, random);
+    }
+
+    @Override
+    public void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        super.spawnDestroyParticles(level, player, pos, state);
     }
 }

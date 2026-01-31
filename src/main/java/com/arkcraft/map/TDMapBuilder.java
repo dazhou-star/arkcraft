@@ -12,11 +12,17 @@ public class TDMapBuilder {
 
         TDMap map = new TDMap();
 
-        // 已确认的地图平面方块
+        /* ================= 第 0 步：收集候选平面方块 ================= */
+
+        // 所有 tile 的 3×3 surface，只收集，不判定
+        Set<BlockPos> candidatePlane = new HashSet<>();
+
+        // 已确认的地图平面方块（最终稳定集合）
         Set<BlockPos> planeBlocks = new HashSet<>();
         planeBlocks.add(origin);
 
-        // ① 扫描单位地块
+        /* ================= 第 1 步：扫描单位地块 ================= */
+
         for (int tx = -radius; tx <= radius; tx++) {
             for (int tz = -radius; tz <= radius; tz++) {
 
@@ -29,33 +35,52 @@ public class TDMapBuilder {
                 TDTile tile = new TDTile(tilePos, surface, centerY);
                 map.addTile(tile);
 
-                // 扫描 3×3，登记平面方块
+                // 只登记候选平面（不做传播）
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
-                        BlockPos p = surface.offset(dx, 0, dz);
-                        if (isPlaneBlock(level, p, planeBlocks, origin)) {
-                            planeBlocks.add(p);
-                        }
+                        candidatePlane.add(surface.offset(dx, 0, dz));
                     }
                 }
             }
         }
 
-        // ② 地面地块
+        /* ================= 第 2 步：平面传播（直到收敛） ================= */
+
+        boolean changed;
+        do {
+            changed = false;
+
+            for (BlockPos p : candidatePlane) {
+                if (!planeBlocks.contains(p)
+                        && isPlaneBlock(level, p, planeBlocks, origin)) {
+
+                    planeBlocks.add(p);
+                    changed = true;
+                }
+            }
+
+        } while (changed);
+
+        /* ================= 第 3 步：地面地块 ================= */
+
         for (TDTile tile : map.allTiles()) {
             if (isGroundTile(tile, planeBlocks, origin)) {
                 tile.type = TileType.GROUND;
             }
         }
 
-        // ③ 高台地块
+        /* ================= 第 4 步：高台地块 ================= */
+
+        // ③ 高台地块（必须相邻且更高）
         for (TDTile tile : map.allTiles()) {
-            if (tile.type != TileType.GROUND && hasAdjacentGround(map, tile)) {
+            if (tile.type != TileType.GROUND && isHighTile(map, tile)) {
                 tile.type = TileType.HIGH;
             }
         }
 
-        // ④ 部署条件（高度差）
+
+        /* ================= 第 5 步：部署条件（高度差） ================= */
+
         for (TDTile tile : map.allTiles()) {
             tile.deployable = checkDeployable(level, tile);
             if (!tile.deployable) {
@@ -71,10 +96,12 @@ public class TDMapBuilder {
     private static boolean isPlaneBlock(Level level, BlockPos pos,
                                         Set<BlockPos> knownPlane, BlockPos origin) {
 
+        // 上方必须是空气
         if (!level.getBlockState(pos.above()).isAir()) {
             return false;
         }
 
+        // 与 origin 或已有平面 26 邻接
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
                 for (int dz = -1; dz <= 1; dz++) {
@@ -107,7 +134,7 @@ public class TDMapBuilder {
         return true;
     }
 
-    private static boolean hasAdjacentGround(TDMap map, TDTile tile) {
+    private static boolean isHighTile(TDMap map, TDTile tile) {
 
         int x = tile.pos.x();
         int z = tile.pos.z();
@@ -117,13 +144,17 @@ public class TDMapBuilder {
                 if (dx == 0 && dz == 0) continue;
 
                 TDTile other = map.get(new TilePos(x + dx, z + dz));
-                if (other != null && other.type == TileType.GROUND) {
+                if (other == null) continue;
+
+                if (other.type == TileType.GROUND
+                        && tile.centerY > other.centerY) {
                     return true;
                 }
             }
         }
         return false;
     }
+
 
     private static boolean checkDeployable(Level level, TDTile tile) {
 

@@ -3,9 +3,9 @@ package com.arkcraft.item;
 import com.arkcraft.skill.SlchanSkill;
 import net.minecraft.world.item.Item;
 
-public class slchanItem extends ArkMeleeWeapon{
+public class SlchanItem extends ArkMeleeWeapon{
 
-    public slchanItem(Item.Properties properties) {
+    public SlchanItem(Item.Properties properties) {
         super("崖心", 5, -3.44f, properties, ArkcraftItemRarity.GOLD);
 
         setSkill(new SlchanSkill(),

@@ -18,5 +18,6 @@
   "item.arkcraft.sp_charge_item": "SP瓶",
   "item.arkcraft.weedy": "温蒂",
   "skill.arkcraft.skilltrigger.auto": "自动触发",
-  "skill.arkcraft.skilltrigger.manual": "手动触发"
+  "skill.arkcraft.skilltrigger.manual": "手动触发",
+  "block.arkcraft.loot_box": "战利品箱"
 }

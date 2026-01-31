@@ -1,7 +1,6 @@
 package com.arkcraft.client.gui;
 
-import com.arkcraft.Arkcraft;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.arkcraft.network.ModNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -26,21 +25,52 @@ public class PRTSScreen extends Screen {
 
         int centerX = this.width / 2;
         int centerY = this.height / 2;
+        int buttonH = 20;
+        int alignH = 10;
 
+        this.addRenderableWidget(
+                Button.builder(
+                                Component.literal("准备行动"),
+                                button -> onPrepareBattleClicked()
+                        )
+                        .pos(centerX - 40, centerY + alignH)
+                        .size(80,20)
+                        .build()
+        );
         // “开始行动”按钮
         this.addRenderableWidget(
                 Button.builder(
                                 Component.literal("开始行动"),
                                 button -> onStartClicked()
                         )
-                        .pos(centerX - 40, centerY - 10)
+                        .pos(centerX - 40, centerY + alignH + buttonH)
                         .size(80, 20)
+                        .build()
+        );
+        this.addRenderableWidget(
+                Button.builder(
+                                Component.literal("退出行动"),
+                                button -> onQuitClicked()
+                        )
+                        .pos(centerX - 40, centerY + alignH + 2 * buttonH)
+                        .size(80,20)
                         .build()
         );
     }
 
+    private void onPrepareBattleClicked() {
+
+    }
+
+    private void onQuitClicked() {
+        ModNetwork.CHANNEL.sendToServer(
+                new com.arkcraft.network.QuitBattleC2SPacket()
+        );
+        this.onClose();
+    }
+
     private void onStartClicked() {
-        com.arkcraft.network.ModNetwork.CHANNEL.sendToServer(
+        ModNetwork.CHANNEL.sendToServer(
                 new com.arkcraft.network.StartBattleC2SPacket()
         );
         this.onClose();

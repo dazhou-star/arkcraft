@@ -3,9 +3,9 @@ package com.arkcraft.item;
 import com.arkcraft.skill.WeedySkill;
 import net.minecraft.world.item.Item;
 
-public class weedyItem extends ArkMeleeWeapon {
+public class WeedyItem extends ArkMeleeWeapon {
 
-    public weedyItem(Item.Properties properties) {
+    public WeedyItem(Item.Properties properties) {
         super("温蒂", 4 ,-3.17f, properties, ArkcraftItemRarity.RAINBOW);
 
         setSkill(new WeedySkill(),

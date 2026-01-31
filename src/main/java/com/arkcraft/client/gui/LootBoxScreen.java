@@ -14,7 +14,7 @@ public class LootBoxScreen extends AbstractContainerScreen<LootBoxMenu> {
 
     public LootBoxScreen(LootBoxMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        this.imageHeight = 114;      // 1 行箱子
+        this.imageHeight = 114;      // 1 行箱子 114
         this.inventoryLabelY = 38;   // 玩家背包
     }
 
@@ -24,7 +24,7 @@ public class LootBoxScreen extends AbstractContainerScreen<LootBoxMenu> {
         int y = (this.height - this.imageHeight) / 2;
 
         // 上半部分：1 行箱子
-        gfx.blit(TEXTURE, x, y, 0, 0, this.imageWidth, 17 + 18 + 1);
+        gfx.blit(TEXTURE, x, y+1, 0, 0, this.imageWidth, 17 + 18);
         // 下半部分：玩家背包
         gfx.blit(TEXTURE, x, y + 17 + 18 + 1, 0, 126, this.imageWidth, 96);
     }

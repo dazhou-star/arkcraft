@@ -38,6 +38,15 @@ public class ModNetwork {
                 .decoder(TDMapSyncS2CPacket::decode)
                 .consumerMainThread(TDMapSyncS2CPacket::handle)
                 .add();
+
+        CHANNEL.messageBuilder(
+                QuitBattleC2SPacket.class,
+                index++
+        )
+                .encoder(QuitBattleC2SPacket::encode)
+                .decoder(QuitBattleC2SPacket::decode)
+                .consumerMainThread(QuitBattleC2SPacket::handle)
+                .add();
     }
 
 }

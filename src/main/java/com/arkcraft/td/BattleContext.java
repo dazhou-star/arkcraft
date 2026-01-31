@@ -17,6 +17,9 @@ public class BattleContext {
     private TDMap map;
 
     /* ================= 新增 ================= */
+    /* ================= 战利品箱 ================= */
+
+    private final List<BlockPos> lootChests = new ArrayList<>();
 
     private final List<TDTarget> targets = new ArrayList<>();
     private final Random random = new Random();
@@ -46,6 +49,15 @@ public class BattleContext {
         return targets;
     }
 
+    /* -------- Loot -------- */
+
+    public void addLootChest(BlockPos pos) {
+        lootChests.add(pos);
+    }
+
+    public List<BlockPos> getLootChests() {
+        return lootChests;
+    }
     /* -------- Random -------- */
 
     public Random random() {
